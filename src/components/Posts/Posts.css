@@ -1,0 +1,108 @@
+/*
+ * Post Page Layout
+ * This file contains the styles for the main post page, including the grid and modal.
+ */
+
+/* =================================== */
+/* 1. Main Page Container              */
+/* =================================== */
+
+.posts-container {
+  padding: var(
+    --spacing-large
+  ); /* Use a variable for consistent padding */
+  max-width: 1160px;
+  margin: 0 auto; /* Standard way to center a block element */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* =================================== */
+/* 2. Search Bar                       */
+/* =================================== */
+
+.posts-search {
+  padding: var(--spacing-small)
+    var(--spacing-medium);
+  margin-bottom: var(--spacing-large);
+  width: 100%;
+  max-width: 400px;
+  font-size: 1rem;
+  border: 1px solid var(--color-border); /* Add a subtle border */
+  border-radius: 5px; /* Add a slight rounded corner */
+  box-sizing: border-box; /* Ensures padding doesn't affect total width */
+}
+
+/* =================================== */
+/* 3. Post Grid Layout                 */
+/* =================================== */
+
+.posts-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(
+    --spacing-large
+  ); /* Use a variable for consistent gap */
+  justify-content: center;
+}
+
+/* =================================== */
+/* 4. Modal Popup                      */
+/* =================================== */
+
+.post-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(
+    0,
+    0,
+    0,
+    0.5
+  ); /* Good use of transparency */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.post-modal-content {
+  background: var(--color-background);
+  padding: var(--spacing-large);
+  border-radius: 10px;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); /* Add a shadow for depth */
+}
+
+.post-modal-content button {
+  margin-top: var(--spacing-medium);
+  padding: var(--spacing-small)
+    var(--spacing-medium);
+  background-color: rgba(238, 237, 237, 0.921);
+  cursor: pointer;
+  border: 1px solid var(--color-border);
+  border-radius: 40px;
+}
+.post-modal-content button:hover {
+  transform: scale(1.08);
+  transition: color 0.3s ease-in-out;
+}
+
+.modal-title {
+  color: var(--color-text-primary);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.25; /* Use unitless line-height */
+}
+
+.modal-text {
+  color: var(--color-text-secondary);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.4; /* Use unitless line-height */
+}

@@ -1,38 +1,95 @@
-.App {
-  text-align: center;
+/*
+ * Global Stylesheet
+ * This file contains foundational styles, resets, and CSS custom properties.
+ */
+
+/* =========================== */
+/* 1. VARIABLES        */
+/* =========================== */
+
+:root {
+  /* Colors */
+  --color-primary: #000;
+  --color-secondary: #555;
+  --color-accent: #eb0028;
+  --color-accent-dark: #a3011c;
+  --color-text-primary: #000000;
+  --color-text-secondary: #929292;
+  --color-text-secondary-dark: #6c6b6b;
+  --color-text-accent: var(
+    --color-accent
+  ); /* Use other variables for consistency */
+  --color-text-accent-dark: var(
+    --color-accent-dark
+  );
+  --color-link-hover: #7d7979;
+  --color-border: #e0e0e0;
+  --color-background: #fff;
+
+  /* Typography */
+  --font-family-primary: "Roboto", sans-serif;
+  --font-size-base: 16px;
+
+  /* Spacing */
+  --spacing-small: 0.5rem;
+  --spacing-medium: 1rem;
+  --spacing-large: 3rem;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* =========================== */
+/* 2. GLOBAL STYLES      */
+/* =========================== */
+
+/* Import Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap");
+
+html {
+  font-size: var(
+    --font-size-base
+  ); /* Use variable for consistency */
+  box-sizing: border-box;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* Base Resets */
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+body {
+  margin: 0;
+  font-family: var(--font-family-primary);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(
+    --color-text-primary
+  ); /* Use a global text color */
+  background-color: var(
+    --color-background
+  ); /* Use a global background color */
 }
 
-.App-link {
-  color: #61dafb;
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
 }

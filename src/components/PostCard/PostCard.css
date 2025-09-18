@@ -1,0 +1,161 @@
+/*
+ * Post Card Container
+ * This container manages the responsive grid for the post cards.
+ */
+
+.post-card-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center; /* Centers the cards in the row */
+  gap: 3rem; /* A modern way to add spacing between items */
+}
+
+/*
+ * Post Card Component
+ * This component displays a post in a card format with responsive and interactive features.
+ */
+
+/* =================================== */
+/* 1. Base Card Styles                 */
+/* =================================== */
+
+.post-card {
+  flex: 1 1 calc(33.333% - 3rem); /* 3 cards on desktop and laptops */
+  max-width: calc(33.333% - 3rem);
+  box-sizing: border-box;
+  overflow: hidden;
+  background: transparent;
+  transition: all 0.3s ease-in-out;
+  cursor: pointer;
+}
+
+.post-card:hover {
+  box-shadow: 6px 0px 10px 0px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease-in-out;
+  cursor: pointer;
+}
+
+/* =================================== */
+/* 2. Image and Hover Effects          */
+/* =================================== */
+
+.post-card .image-container {
+  overflow: hidden;
+  border-radius: 8px;
+  position: relative;
+}
+
+.post-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: all 0.4s
+    cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transform: scale(1);
+  filter: brightness(1) contrast(1);
+}
+
+.post-card:hover img {
+  transform: scale(1.08);
+  filter: brightness(1.1) contrast(1.05);
+}
+
+.post-card .image-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.1) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* You were missing this hover state to activate the overlay */
+.post-card:hover .image-container::before {
+  opacity: 1;
+}
+
+/* =================================== */
+/* 3. Text and Metadata                */
+/* =================================== */
+
+.post-meta {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.post-meta :first-child {
+  color: var(--color-text-primary);
+  font-weight: 500;
+}
+
+.post-meta span:not(:last-child)::after {
+  content: " • ";
+  color: var(--color-text-secondary);
+}
+
+.post-tag {
+  text-decoration: none;
+  color: var(--color-text-accent);
+  font-weight: 500;
+  padding: 1rem 0;
+  display: flex;
+  align-items: center;
+  transition: color 0.2s ease-in-out;
+  font-size: 13px;
+  line-height: 13px;
+  letter-spacing: 0px;
+}
+
+.post-title {
+  color: var(--color-text-primary);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 30px;
+  letter-spacing: 0px;
+  margin-top: 10px;
+}
+
+.post-card:hover .post-title {
+  color: var(--color-text-accent-dark);
+  transition: color 0.3s ease-in-out;
+}
+
+.post-text {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
+}
+
+.post-card:hover .post-text {
+  color: var(--color-text-secondary-dark);
+}
+
+/* =================================== */
+/* 1. Responsive Layout                */
+/* =================================== */
+
+/* Tablet Layout (2 columns) */
+@media (max-width: 900px) {
+  .post-card {
+    flex: 1 1 calc(50% - 3rem);
+    max-width: calc(50% - 3rem);
+  }
+}
+
+/* Mobile Layout (1 column) */
+@media (max-width: 600px) {
+  .post-card {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+}
